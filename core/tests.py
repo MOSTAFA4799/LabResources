@@ -50,3 +50,10 @@ class LoginFlowTests(TestCase):
             self.client.post(url, {"username": "tech", "password": "wrong"})
         r = self.client.post(url, {"username": "tech", "password": "a-long-test-password-1"})
         self.assertEqual(r.status_code, 429)  # locked out after 5 failures
+
+
+class GreetingTests(TestCase):
+    def test_dashboard_shows_full_name_when_set(self):
+        u = User.objects.create_user("dr.m", password="a-long-test-password-1", first_name="Dr. Mostafa", last_name="Shhata")
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/en/"), "Signed in as Dr. Mostafa Shhata")
