@@ -14,11 +14,11 @@
   </form>
   <div class="card mt-4 overflow-x-auto !p-0">
     <table class="w-full text-start text-sm">
-      <thead class="bg-sunken text-muted"><tr><th class="px-4 py-3 text-start">{% trans "Code" %}</th><th class="px-4 py-3 text-start">{% trans "Name" %}</th><th class="px-4 py-3 text-start">{% trans "Type" %}</th><th class="px-4 py-3 text-start">{% trans "Category" %}</th><th class="px-4 py-3 text-start">{% trans "In stock" %}</th><th class="px-4 py-3 text-start">{% trans "Minimum" %}</th><th></th></tr></thead>
+      <thead class="bg-sunken text-muted"><tr><th class="px-4 py-3 text-start">{% trans "Code" %}</th><th class="px-4 py-3 text-start">{% trans "Name" %}</th><th class="px-4 py-3 text-start">{% trans "Type" %}</th><th class="px-4 py-3 text-start">{% trans "Category" %}</th><th class="px-4 py-3 text-start">{% trans "Usable stock" %}</th><th class="px-4 py-3 text-start">{% trans "Minimum" %}</th><th></th></tr></thead>
       <tbody class="divide-y divide-line">
       {% for r in rows %}<tr>
         <td class="px-4 py-3" dir="ltr">{{ r.item.code }}</td>
-        <td class="px-4 py-3 font-semibold"><a class="hover:text-brand" href="{% url 'inventory:item' r.item.pk %}">{{ r.item.name }}</a>{% if r.item.name_ar %}<span class="block text-muted" lang="ar">{{ r.item.name_ar }}</span>{% endif %}{% if not r.item.is_active %} <span class="badge badge-muted">{% trans "Inactive" %}</span>{% endif %}</td>
+        <td class="px-4 py-3 font-semibold"><a class="hover:text-brand" href="{% url 'inventory:item' r.item.pk %}">{{ r.item.name }}</a>{% if r.item.name_ar %}<span class="block text-muted" lang="ar" dir="auto">{{ r.item.name_ar }}</span>{% endif %}{% if not r.item.is_active %} <span class="badge badge-muted">{% trans "Inactive" %}</span>{% endif %}</td>
         <td class="px-4 py-3">{{ r.item.get_kind_display }}</td>
         <td class="px-4 py-3">{{ r.item.category.name|default:"–" }}</td>
         <td class="px-4 py-3"><span dir="ltr">{{ r.total|floatformat:"-3" }} {{ r.item.unit }}</span>{% if r.low %} <span class="badge badge-warn">{% trans "Low" %}</span>{% endif %}</td>

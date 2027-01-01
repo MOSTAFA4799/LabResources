@@ -93,12 +93,17 @@ def transfer(*, user, balance_id, quantity, to_location, key=None):
     StockMovement.objects.create(lot=src.lot, location=to_location, kind=StockMovement.Kind.TRANSFER_IN, delta=quantity, user=user, key=uuid.uuid5(key, "in"))
 
 
+def usable_quantity(today):
+    """Stock that can still be issued: expired lots do not count toward the minimum."""
+    return Sum("lots__balances__quantity", filter=Q(lots__expiry_date__isnull=True) | Q(lots__expiry_date__gte=today))
+
+
 def dashboard_counts(today=None):
-    from django.db.models import Sum
+    from django.db.models import Q, Sum
 
     today = today or timezone.localdate()
     held = StockBalance.objects.filter(quantity__gt=0)
-    on_hand = Item.objects.filter(is_active=True, min_quantity__gt=0).annotate(total=Sum("lots__balances__quantity"))
+    on_hand = Item.objects.filter(is_active=True, min_quantity__gt=0).annotate(total=usable_quantity(today))
     low = sum(1 for i in on_hand if (i.total or 0) < i.min_quantity)
     return {
         "expiring": held.filter(lot__expiry_date__gte=today, lot__expiry_date__lte=today + timedelta(days=30)).count(),

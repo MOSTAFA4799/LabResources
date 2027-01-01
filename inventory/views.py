@@ -28,7 +28,7 @@ def editor_required(view):
 
 @login_required
 def item_list(request):
-    items = Item.objects.select_related("category").annotate(total=Sum("lots__balances__quantity"))
+    items = Item.objects.select_related("category").annotate(total=services.usable_quantity(timezone.localdate()))
     q = request.GET.get("q", "").strip()
     kind = request.GET.get("kind", "")
     cat = request.GET.get("category", "")

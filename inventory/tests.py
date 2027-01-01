@@ -222,3 +222,28 @@ class CspTests(TestCase):
         for url in ("/en/stock/", f"/en/items/{item.pk}/", "/en/items/", f"/en/items/{item.pk}/edit/", f"/en/items/{item.pk}/delete/", "/en/locations/"):
             html = self.client.get(url).content.decode()
             self.assertIsNone(re.search(r"<[^>]+\sstyle=", html), url)
+
+
+class DemoDataTests(TestCase):
+    def test_demo_loader_needs_admin_and_is_safe_to_repeat(self):
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+
+        with self.assertRaises(CommandError):
+            call_command("load_demo_data")
+        User.objects.create_superuser("boss", password="a-long-test-password-1")
+        call_command("load_demo_data", stdout=__import__("io").StringIO())
+        n = Item.objects.count()
+        self.assertGreater(n, 10)
+        call_command("load_demo_data", stdout=__import__("io").StringIO())
+        self.assertEqual(Item.objects.count(), n)
+        self.assertEqual(services.dashboard_counts()["expired"], 1)  # the sample expired glucose lot
+
+
+class UsableStockTests(TestCase):
+    def test_expired_stock_does_not_count_toward_minimum(self):
+        user, item, loc = make_user(), make_item(min_quantity=10), Location.objects.create(name="F")
+        services.receive(user=user, item=item, lot_number="OLD", expiry_date=timezone.localdate() - timedelta(days=1), quantity=50, location=loc)
+        self.assertEqual(services.dashboard_counts()["low"], 1)
+        services.receive(user=user, item=item, lot_number="NEW", expiry_date=timezone.localdate() + timedelta(days=60), quantity=10, location=loc)
+        self.assertEqual(services.dashboard_counts()["low"], 0)
