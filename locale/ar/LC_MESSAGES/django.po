@@ -372,3 +372,6 @@ msgstr "حذف \"%(name)s\"؟ لا يمكن التراجع عن ذلك."
 
 msgid "Search"
 msgstr "بحث"
+
+msgid "Usable stock"
+msgstr "المخزون الصالح للاستخدام"

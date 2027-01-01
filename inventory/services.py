@@ -5,6 +5,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.db import IntegrityError, transaction
+from django.db.models import Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -99,8 +100,6 @@ def usable_quantity(today):
 
 
 def dashboard_counts(today=None):
-    from django.db.models import Q, Sum
-
     today = today or timezone.localdate()
     held = StockBalance.objects.filter(quantity__gt=0)
     on_hand = Item.objects.filter(is_active=True, min_quantity__gt=0).annotate(total=usable_quantity(today))
