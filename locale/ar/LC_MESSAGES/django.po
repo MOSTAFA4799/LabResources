@@ -67,3 +67,308 @@ msgstr "مشاهد"
 
 msgid "role"
 msgstr "الدور"
+
+msgid "Main"
+msgstr "القائمة الرئيسية"
+
+msgid "Stock"
+msgstr "المخزون"
+
+msgid "Items"
+msgstr "الأصناف"
+
+msgid "Receive stock"
+msgstr "استلام مخزون"
+
+msgid "Locations"
+msgstr "أماكن التخزين"
+
+msgid "Suppliers"
+msgstr "الموردون"
+
+msgid "Chemical"
+msgstr "مادة كيميائية"
+
+msgid "Reagent"
+msgstr "كاشف"
+
+msgid "Kit"
+msgstr "طقم (كيت)"
+
+msgid "Consumable"
+msgstr "مستهلكات"
+
+msgid "Tool"
+msgstr "أداة"
+
+msgid "name"
+msgstr "الاسم"
+
+msgid "note"
+msgstr "ملاحظة"
+
+msgid "phone"
+msgstr "الهاتف"
+
+msgid "code"
+msgstr "الكود"
+
+msgid "Arabic name"
+msgstr "الاسم بالعربية"
+
+msgid "type"
+msgstr "النوع"
+
+msgid "unit"
+msgstr "الوحدة"
+
+msgid "For example pcs, mL, g, box, test"
+msgstr "مثال: قطعة، مل، جم، علبة، اختبار"
+
+msgid "minimum quantity"
+msgstr "الحد الأدنى للكمية"
+
+msgid "storage"
+msgstr "التخزين"
+
+msgid "For example 2-8 C, dark, dry"
+msgstr "مثال: 2-8 درجة مئوية، بعيدًا عن الضوء، جاف"
+
+msgid "has an expiry date"
+msgstr "له تاريخ انتهاء صلاحية"
+
+msgid "active"
+msgstr "نشط"
+
+msgid "lot number"
+msgstr "رقم التشغيلة"
+
+msgid "expiry date"
+msgstr "تاريخ الانتهاء"
+
+msgid "received date"
+msgstr "تاريخ الاستلام"
+
+msgid "Received"
+msgstr "مستلم"
+
+msgid "Issued"
+msgstr "مصروف"
+
+msgid "Discarded"
+msgstr "مُتخلَّص منه"
+
+msgid "Transferred out"
+msgstr "منقول إلى خارج"
+
+msgid "Transferred in"
+msgstr "منقول إلى داخل"
+
+msgid "Item"
+msgstr "الصنف"
+
+msgid "Lot number"
+msgstr "رقم التشغيلة"
+
+msgid "Leave empty for tools without a lot"
+msgstr "اتركه فارغًا للأدوات التي لا تحمل رقم تشغيلة"
+
+msgid "Expiry date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Location"
+msgstr "المكان"
+
+msgid "Supplier"
+msgstr "المورد"
+
+msgid "Reason"
+msgstr "السبب"
+
+msgid "Move to"
+msgstr "انقل إلى"
+
+msgid "Quantity must be greater than zero."
+msgstr "يجب أن تكون الكمية أكبر من صفر."
+
+msgid "This item needs an expiry date."
+msgstr "هذا الصنف يحتاج إلى تاريخ انتهاء."
+
+msgid "Lot %(lot)s already exists with expiry %(date)s."
+msgstr "التشغيلة %(lot)s موجودة بالفعل بتاريخ انتهاء %(date)s."
+
+msgid "This entry was already saved."
+msgstr "تم حفظ هذا الإدخال من قبل."
+
+msgid "This lot has expired. It can only be discarded."
+msgstr "انتهت صلاحية هذه التشغيلة. يمكن التخلص منها فقط."
+
+msgid "Only %(q)s available."
+msgstr "المتاح %(q)s فقط."
+
+msgid "Write a reason for the discard."
+msgstr "اكتب سبب التخلص."
+
+msgid "Choose a different location."
+msgstr "اختر مكانًا مختلفًا."
+
+msgid "Saved."
+msgstr "تم الحفظ."
+
+msgid "New item"
+msgstr "صنف جديد"
+
+msgid "Edit item"
+msgstr "تعديل الصنف"
+
+msgid "Stock received."
+msgstr "تم استلام المخزون."
+
+msgid "Receive"
+msgstr "استلام"
+
+msgid "Issue stock"
+msgstr "صرف مخزون"
+
+msgid "Discard stock"
+msgstr "التخلص من مخزون"
+
+msgid "Move stock"
+msgstr "نقل مخزون"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Nothing here yet."
+msgstr "لا يوجد شيء بعد."
+
+msgid "Search name or code"
+msgstr "ابحث بالاسم أو الكود"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "All types"
+msgstr "كل الأنواع"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Code"
+msgstr "الكود"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "In stock"
+msgstr "في المخزون"
+
+msgid "Minimum"
+msgstr "الحد الأدنى"
+
+msgid "Inactive"
+msgstr "غير نشط"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "No items yet. Add your first item, then receive stock."
+msgstr "لا توجد أصناف بعد. أضف أول صنف ثم استلم المخزون."
+
+msgid "Earliest expiry first. Use the top rows first."
+msgstr "الأقرب انتهاءً أولًا. استخدم الصفوف العليا أولًا."
+
+msgid "Lot"
+msgstr "التشغيلة"
+
+msgid "Expiry"
+msgstr "الانتهاء"
+
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+msgid "%(d)s days left"
+msgstr "متبقي %(d)s يوم"
+
+msgid "Issue"
+msgstr "صرف"
+
+msgid "Move"
+msgstr "نقل"
+
+msgid "Discard"
+msgstr "تخلّص"
+
+msgid "No stock yet. Receive your first delivery."
+msgstr "لا يوجد مخزون بعد. استلم أول شحنة."
+
+msgid "Unit"
+msgstr "الوحدة"
+
+msgid "Storage"
+msgstr "التخزين"
+
+msgid "Lots in stock"
+msgstr "التشغيلات في المخزون"
+
+msgid "No stock of this item."
+msgstr "لا يوجد مخزون من هذا الصنف."
+
+msgid "Recent movements"
+msgstr "أحدث الحركات"
+
+msgid "No movements yet."
+msgstr "لا توجد حركات بعد."
+
+msgid "Coming in a later step"
+msgstr "يتوفر في خطوة لاحقة"
+
+msgid "All clear"
+msgstr "لا شيء يحتاج إجراء"
+
+msgid "Review in Stock"
+msgstr "راجع في المخزون"
+
+msgid "Categories"
+msgstr "التصنيفات"
+
+msgid "Category"
+msgstr "التصنيف"
+
+msgid "category"
+msgstr "التصنيف"
+
+msgid "All categories"
+msgstr "كل التصنيفات"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Deleted."
+msgstr "تم الحذف."
+
+msgid "This is used by stock records, so it cannot be deleted."
+msgstr "هذا العنصر مستخدم في سجلات المخزون ولذلك لا يمكن حذفه."
+
+msgid ""
+"This item has stock history, so it cannot be deleted. Mark it inactive "
+"instead."
+msgstr "لهذا الصنف سجل مخزون ولذلك لا يمكن حذفه. اجعله غير نشط بدلًا من ذلك."
+
+msgid "Delete \"%(name)s\"? This cannot be undone."
+msgstr "حذف \"%(name)s\"؟ لا يمكن التراجع عن ذلك."
+
+msgid "Search"
+msgstr "بحث"

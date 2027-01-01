@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 py-8">
+  <h1 class="text-3xl font-bold">{{ title }}</h1>
+  {% if form %}
+  <form method="post" class="card mt-6 flex flex-wrap items-end gap-3 field">{% csrf_token %}
+    {% for f in form.visible_fields %}<div class="min-w-48 flex-1"><label for="{{ f.id_for_label }}" class="mb-1 block text-sm font-semibold">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+    <button class="btn btn-primary">{% trans "Add" %}</button>
+  </form>
+  {% endif %}
+  <ul class="mt-6 divide-y divide-line card !p-0">
+    {% for r in objects %}<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3">
+      <span class="font-semibold">{{ r.cols.0 }}</span><span class="text-muted">{{ r.cols.1 }}</span>
+      {% if user.can_edit_stock %}<span class="ms-auto flex gap-4 text-sm font-semibold">
+        <a class="text-brand" href="{% if key == 'categories' %}{% url 'inventory:categories_edit' r.obj.pk %}{% elif key == 'locations' %}{% url 'inventory:locations_edit' r.obj.pk %}{% else %}{% url 'inventory:suppliers_edit' r.obj.pk %}{% endif %}">{% trans "Edit" %}</a>
+        <a class="link-danger" href="{% if key == 'categories' %}{% url 'inventory:categories_delete' r.obj.pk %}{% elif key == 'locations' %}{% url 'inventory:locations_delete' r.obj.pk %}{% else %}{% url 'inventory:suppliers_delete' r.obj.pk %}{% endif %}">{% trans "Delete" %}</a></span>{% endif %}
+    </li>
+    {% empty %}<li class="px-5 py-6 text-muted">{% trans "Nothing here yet." %}</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -3,6 +3,8 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
 
+from inventory.services import dashboard_counts
+
 
 def healthz(request):
     return HttpResponse("ok", content_type="text/plain")
@@ -20,5 +22,6 @@ DASHBOARD_TILES = [
 
 @login_required
 def dashboard(request):
-    tiles = [{"key": k, "label": label, "tone": tone, "value": None} for k, label, tone in DASHBOARD_TILES]
+    counts = dashboard_counts()
+    tiles = [{"key": k, "label": label, "tone": tone, "value": counts.get(k)} for k, label, tone in DASHBOARD_TILES]
     return render(request, "core/dashboard.html", {"tiles": tiles})

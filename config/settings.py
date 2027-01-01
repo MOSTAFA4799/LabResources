@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "axes",
     "accounts.apps.AccountsConfig",
     "core.apps.CoreConfig",
+    "inventory.apps.InventoryConfig",
 ]
 
 MIDDLEWARE = [

@@ -9,7 +9,9 @@
     <li class="card">
       <p class="text-sm font-semibold text-muted">{{ t.label }}</p>
       <p class="mt-2 font-display text-4xl font-bold" dir="ltr">{% if t.value is None %}–{% else %}{{ t.value }}{% endif %}</p>
-      <span class="badge badge-muted mt-3">{% trans "Available after stock is added" %}</span>
+      {% if t.value is None %}<span class="badge badge-muted mt-3">{% trans "Coming in a later step" %}</span>
+      {% elif t.value == 0 %}<span class="badge badge-ok mt-3">{% trans "All clear" %}</span>
+      {% else %}<a href="{% url 'inventory:stock' %}" class="badge badge-warn mt-3">{% trans "Review in Stock" %}</a>{% endif %}
     </li>
     {% endfor %}
   </ul>

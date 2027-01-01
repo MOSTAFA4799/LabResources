@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ item.name }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <p class="text-sm text-muted" dir="ltr">{{ item.code }} · {{ item.get_kind_display }}</p>
+  <h1 class="text-3xl font-bold">{{ item.name }}</h1>
+  {% if item.name_ar %}<p class="text-muted" lang="ar">{{ item.name_ar }}</p>{% endif %}
+  <p class="mt-2 text-sm text-muted">{% trans "Unit" %}: {{ item.unit }}{% if item.storage_note %} · {% trans "Storage" %}: {{ item.storage_note }}{% endif %} · {% trans "Minimum" %}: <span dir="ltr">{{ item.min_quantity|floatformat:"-3" }}</span></p>
+  <h2 class="mt-8 text-xl font-semibold">{% trans "Lots in stock" %}</h2>
+  <div class="card mt-3 overflow-x-auto !p-0"><table class="w-full text-sm"><tbody class="divide-y divide-line">
+    {% for b in balances %}<tr><td class="px-4 py-3" dir="ltr">{{ b.lot.lot_number }}</td><td class="px-4 py-3" dir="ltr">{{ b.lot.expiry_date|date:"Y-m-d"|default:"–" }}{% if b.lot.is_expired %} <span class="badge badge-danger">{% trans "Expired" %}</span>{% endif %}</td><td class="px-4 py-3">{{ b.location.name }}</td><td class="px-4 py-3" dir="ltr">{{ b.quantity|floatformat:"-3" }} {{ item.unit }}</td></tr>
+    {% empty %}<tr><td class="px-4 py-6 text-muted">{% trans "No stock of this item." %}</td></tr>{% endfor %}</tbody></table></div>
+  <h2 class="mt-8 text-xl font-semibold">{% trans "Recent movements" %}</h2>
+  <div class="card mt-3 overflow-x-auto !p-0"><table class="w-full text-sm"><tbody class="divide-y divide-line">
+    {% for m in moves %}<tr><td class="px-4 py-3" dir="ltr">{{ m.created_at|date:"Y-m-d H:i" }}</td><td class="px-4 py-3">{{ m.get_kind_display }}</td><td class="px-4 py-3" dir="ltr">{{ m.delta|floatformat:"-3" }}</td><td class="px-4 py-3">{{ m.location.name }}</td><td class="px-4 py-3">{{ m.user.get_username }}</td><td class="px-4 py-3 text-muted">{{ m.reason }}</td></tr>
+    {% empty %}<tr><td class="px-4 py-6 text-muted">{% trans "No movements yet." %}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}
