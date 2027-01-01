@@ -2,7 +2,7 @@
 
 Laboratory stock and equipment management for one lab: reagents, consumables, chemicals, tools and equipment. Django + PostgreSQL, English/Arabic (RTL), light/dark, MS Lab brand.
 
-Status: step 1 of 6 (skeleton, login with roles, brand shell). Spec: see the project's MVP spec.
+Status: step 2 of 6 done (items, categories, locations, suppliers, receiving stock, issue, move, discard). Next: alerts and dashboard (step 3).
 
 ## Run locally (Windows PowerShell)
 

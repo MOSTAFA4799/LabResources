@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Stock" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <div class="flex flex-wrap items-center gap-3"><h1 class="text-3xl font-bold">{% trans "Stock" %}</h1>
+    {% if user.can_edit_stock %}<a href="{% url 'inventory:receive' %}" class="btn btn-primary ms-auto">{% trans "Receive stock" %}</a>{% endif %}</div>
+  <p class="mt-1 text-muted">{% trans "Earliest expiry first. Use the top rows first." %}</p>
+  <div class="card mt-4 overflow-x-auto !p-0">
+    <table class="w-full text-sm">
+      <thead class="bg-sunken text-muted"><tr><th class="px-4 py-3 text-start">{% trans "Item" %}</th><th class="px-4 py-3 text-start">{% trans "Lot" %}</th><th class="px-4 py-3 text-start">{% trans "Expiry" %}</th><th class="px-4 py-3 text-start">{% trans "Location" %}</th><th class="px-4 py-3 text-start">{% trans "Quantity" %}</th><th></th></tr></thead>
+      <tbody class="divide-y divide-line">
+      {% for r in rows %}<tr>
+        <td class="px-4 py-3 font-semibold"><a class="hover:text-brand" href="{% url 'inventory:item' r.b.lot.item.pk %}">{{ r.b.lot.item.name }}</a></td>
+        <td class="px-4 py-3" dir="ltr">{{ r.b.lot.lot_number }}</td>
+        <td class="px-4 py-3"><span dir="ltr">{{ r.b.lot.expiry_date|date:"Y-m-d"|default:"–" }}</span>
+          {% if r.status == "expired" %} <span class="badge badge-danger">{% trans "Expired" %}</span>
+          {% elif r.status == "soon" %} <span class="badge badge-warn">{% blocktrans with d=r.days %}{{ d }} days left{% endblocktrans %}</span>{% endif %}</td>
+        <td class="px-4 py-3">{{ r.b.location.name }}</td>
+        <td class="px-4 py-3" dir="ltr">{{ r.b.quantity|floatformat:"-3" }} {{ r.b.lot.item.unit }}</td>
+        <td class="px-4 py-3 text-end whitespace-nowrap">{% if user.can_edit_stock %}
+          {% if r.status != "expired" %}<a class="font-semibold text-brand" href="{% url 'inventory:issue' r.b.pk %}">{% trans "Issue" %}</a> · <a class="font-semibold text-brand" href="{% url 'inventory:transfer' r.b.pk %}">{% trans "Move" %}</a> · {% endif %}<a class="font-semibold text-brand" href="{% url 'inventory:discard' r.b.pk %}">{% trans "Discard" %}</a>{% endif %}</td>
+      </tr>{% empty %}<tr><td colspan="6" class="px-4 py-8 text-center text-muted">{% trans "No stock yet. Receive your first delivery." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
