@@ -96,7 +96,7 @@ class ServiceTests(TestCase):
         self.receive(5, lot="SOON", expiry=timezone.localdate() + timedelta(days=10))
         self.receive(5, lot="OLD", expiry=timezone.localdate() - timedelta(days=2))
         c = services.dashboard_counts()
-        self.assertEqual((c["expiring"], c["expired"], c["low"]), (1, 1, 0))  # 10 on hand is not below the minimum of 10
+        self.assertEqual((c["expiring"], c["expired"], c["low"]), (1, 1, 1))  # only 5 usable (the other 5 expired) against a minimum of 10
 
 
 class ConcurrencyTests(TransactionTestCase):
