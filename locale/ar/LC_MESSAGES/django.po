@@ -1,0 +1,69 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+msgid "Switch to dark mode"
+msgstr "التبديل إلى الوضع الداكن"
+
+msgid "Switch to light mode"
+msgstr "التبديل إلى الوضع الفاتح"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Laboratory stock and equipment, in one place."
+msgstr "مخزون المعمل وأجهزته في مكان واحد."
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Signed in as %(name)s. What needs action shows here."
+msgstr "تم تسجيل الدخول باسم %(name)s. ما يحتاج إلى إجراء يظهر هنا."
+
+msgid "Expiring in 30 days"
+msgstr "تنتهي صلاحيتها خلال 30 يومًا"
+
+msgid "Expired in stock"
+msgstr "منتهية الصلاحية في المخزون"
+
+msgid "Below minimum"
+msgstr "أقل من الحد الأدنى"
+
+msgid "Open reagents due for discard"
+msgstr "كواشف مفتوحة حان موعد التخلص منها"
+
+msgid "Equipment due or overdue"
+msgstr "أجهزة مستحقة الصيانة أو متأخرة"
+
+msgid "Available after stock is added"
+msgstr "يتوفر بعد إضافة المخزون"
+
+msgid "Administrator"
+msgstr "مدير"
+
+msgid "Technician"
+msgstr "فني"
+
+msgid "Viewer"
+msgstr "مشاهد"
+
+msgid "role"
+msgstr "الدور"

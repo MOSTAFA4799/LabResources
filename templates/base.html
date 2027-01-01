@@ -1,0 +1,41 @@
+{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}
+<!doctype html>
+<html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="theme-color" content="#0A6C74">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/ms-lab-mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-raised">{% trans "Skip to content" %}</a>
+  <header class="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2">
+      <a href="{% url 'core:dashboard' %}" class="flex min-h-11 items-center gap-2 font-display text-xl font-bold text-ink" dir="ltr">
+        <img src="{% static 'img/ms-lab-mark.svg' %}" alt="" width="36" height="36">{{ SITE_NAME }}</a>
+      <div class="ms-auto flex items-center gap-3">
+        <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path|slice:'3:' }}">
+          {% if LANG == 'en' %}<button name="language" value="ar" class="min-h-11 text-sm font-semibold hover:text-brand" lang="ar">العربية</button>
+          {% else %}<button name="language" value="en" class="min-h-11 text-sm font-semibold hover:text-brand" lang="en">English</button>{% endif %}
+        </form>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"
+                data-label-dark="{% trans 'Switch to dark mode' %}" data-label-light="{% trans 'Switch to light mode' %}" aria-label="{% trans 'Switch to dark mode' %}">
+          <svg class="icon-moon size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        {% if user.is_authenticated %}
+        <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="min-h-11 text-sm font-semibold hover:text-brand">{% trans "Sign out" %}</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {% if messages %}<div class="mx-auto w-full max-w-6xl px-4 pt-4" role="status">{% for m in messages %}<p class="alert alert-ok">{{ m }}</p>{% endfor %}</div>{% endif %}
+  <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
+  <footer class="border-t border-line py-4 text-center text-xs text-muted" dir="ltr">{{ SITE_NAME }} · MS Lab</footer>
+</body>
+</html>

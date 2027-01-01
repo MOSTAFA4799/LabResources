@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Sign in" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="hero-glow">
+  <div class="mx-auto max-w-md px-4 py-16">
+    <h1 class="text-3xl font-bold">{% trans "Sign in" %}</h1>
+    <p class="mt-2 text-muted">{% trans "Laboratory stock and equipment, in one place." %}</p>
+    <form method="post" class="card mt-6 space-y-4 field">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+      <div><label for="{{ form.username.id_for_label }}" class="mb-1 block font-semibold">{% trans "Username" %}</label>{{ form.username }}{{ form.username.errors }}</div>
+      <div><label for="{{ form.password.id_for_label }}" class="mb-1 block font-semibold">{% trans "Password" %}</label>{{ form.password }}{{ form.password.errors }}</div>
+      <button class="btn btn-primary w-full">{% trans "Sign in" %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

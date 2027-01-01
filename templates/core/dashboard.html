@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Dashboard" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <h1 class="text-3xl font-bold">{% trans "Today" %}</h1>
+  <p class="mt-1 text-muted">{% blocktrans with name=user.get_username %}Signed in as {{ name }}. What needs action shows here.{% endblocktrans %}</p>
+  <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for t in tiles %}
+    <li class="card">
+      <p class="text-sm font-semibold text-muted">{{ t.label }}</p>
+      <p class="mt-2 font-display text-4xl font-bold" dir="ltr">{% if t.value is None %}–{% else %}{{ t.value }}{% endif %}</p>
+      <span class="badge badge-muted mt-3">{% trans "Available after stock is added" %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
